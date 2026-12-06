@@ -200,7 +200,7 @@ func getSequence(sequenceStr string, maxNumber int64) *sequences.NumericSequence
 	case "totient_prime":
 		sequence, _ = sequences.GetTotientPrimeSequence(big.NewInt(maxNumber))
 	case "fibonacci":
-		sequence, _ = sequences.GetFibonacciSequence(big.NewInt(maxNumber))
+		sequence, _ = sequences.GetFibonacciSequence(big.NewInt(maxNumber), false)
 	case "zekendorf":
 		sequence, _ = sequences.GetZekendorfRepresentationSequence(big.NewInt(maxNumber), false)
 	case "lucas":

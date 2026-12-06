@@ -193,7 +193,7 @@ func checkLine(line string) {
 	for hashName, hash := range hashes {
 		if hash == existingHash {
 			output := fmt.Sprintf("Found matching hash:%s - %s:%s\n", line, hashName, hash)
-			fmt.Printf(output)
+			fmt.Print(output)
 			writeToOutputFile("output.txt", []byte(output))
 		}
 

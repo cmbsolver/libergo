@@ -42,6 +42,32 @@ build_binaries() {
   echo "All binaries built successfully."
 }
 
+# Check every command module without writing binaries or changing module files.
+check_binaries() {
+  failed=0
+  for dir in "$CMD_DIR"/*; do
+    if [ ! -f "$dir/go.mod" ]; then
+      continue
+    fi
+
+    BINARY_NAME=$(basename "$dir")
+    echo "Checking $BINARY_NAME in $dir..."
+    if (cd "$dir" && $GOCMD build -mod=readonly -o /dev/null .); then
+      echo "Build passed: $BINARY_NAME"
+    else
+      echo "Build failed: $BINARY_NAME"
+      failed=1
+    fi
+  done
+
+  if [ "$failed" -ne 0 ]; then
+    echo "One or more command modules failed to build."
+    return 1
+  fi
+
+  echo "All command modules built successfully."
+}
+
 # Function to build distribution binaries
 dist_binaries() {
   read -p "Enter version number: " VERSION
@@ -187,6 +213,16 @@ dist_binaries() {
 
   echo "All distribution binaries built, compressed, and cleaned up successfully."
 }
+
+if [ "${1:-}" = "--check" ]; then
+  check_binaries
+  exit $?
+fi
+
+if [ "$#" -gt 0 ]; then
+  echo "Usage: $0 [--check]"
+  exit 2
+fi
 
 # Ask the user for the action
 read -p "Choose an action: 1) Clean, 2) Build, 3) Dist: " action

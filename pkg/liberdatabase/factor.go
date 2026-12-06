@@ -64,7 +64,7 @@ func InsertFactor(db *gorm.DB, factor Factor) {
 func RemoveFactorByID(db *gorm.DB, id string) {
 	result := db.Delete(&Factor{}, "id = ?", id)
 	if result.Error != nil {
-		fmt.Println("error deleting factors: %v\n", result.Error)
+		fmt.Printf("error deleting factors: %v\n", result.Error)
 	}
 }
 
@@ -72,6 +72,6 @@ func RemoveFactorByID(db *gorm.DB, id string) {
 func RemoveFactorsByMainID(db *gorm.DB, mainId string) {
 	result := db.Delete(&Factor{}, "mainid = ?", mainId)
 	if result.Error != nil {
-		fmt.Println("error deleting factors: %v\n", result.Error)
+		fmt.Printf("error deleting factors: %v\n", result.Error)
 	}
 }

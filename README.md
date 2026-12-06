@@ -51,7 +51,7 @@ LiberGo includes many command-line utilities for cryptographic analysis, text pr
 - **libergo**: Main application that provides a framework for other tools.
 
 ## Building release binaries
-You will need to have go installed on your system. You can get it from https://golang.org.
+You will need Go 1.27 or later installed on your system. You can get it from https://golang.org.
 
 This script is for Linux and not Windows or Mac.
 **This will not destroy the database!**

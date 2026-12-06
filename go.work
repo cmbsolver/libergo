@@ -1,6 +1,7 @@
-go 1.25
+go 1.27
 
 use (
+	cmd/base59file
 	cmd/base60
 	cmd/bin2byte
 	cmd/bin2rune
@@ -11,6 +12,7 @@ use (
 	cmd/byte2bin
 	cmd/byte2binstring
 	cmd/byte2int
+	cmd/byte8int64
 	cmd/calcioc
 	cmd/calrunestats
 	cmd/checkhashes
@@ -33,6 +35,7 @@ use (
 	cmd/ipaddressgen
 	cmd/isprime
 	cmd/kasiski
+	cmd/libcomp
 	cmd/libergo
 	cmd/linxtract
 	cmd/mob
@@ -58,7 +61,6 @@ use (
 	cmd/schwifty
 	cmd/winchafftext
 	cmd/ziggy
-	cmd/libcomp
 	pkg/internal/config
 	pkg/lgstructs
 	pkg/liberdatabase

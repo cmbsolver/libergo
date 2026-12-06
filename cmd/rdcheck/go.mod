@@ -1,6 +1,6 @@
 module rdcheck
 
-go 1.25
+go 1.27
 
 require (
 	github.com/jdkato/prose/v2 v2.0.0

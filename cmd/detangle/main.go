@@ -376,7 +376,8 @@ func LoadFilesToDb(filePath string) error {
 	// Open the CSV file
 	file, err := os.Open(filePath)
 	if err != nil {
-		fmt.Printf("failed to open file: %w", err)
+		fmt.Printf("failed to open file: %v\n", err)
+		return err
 	}
 	defer func(file *os.File) {
 		closeErr := file.Close()

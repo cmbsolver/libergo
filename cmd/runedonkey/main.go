@@ -51,7 +51,7 @@ func (rd *RuneDonkey) GenerateExcelFromValues(value string, textType runer.TextT
 	f := excelize.NewFile()
 	_, sheetError := f.NewSheet("Sheet1")
 	if sheetError != nil {
-		fmt.Printf(sheetError.Error())
+		fmt.Println(sheetError)
 		return sheetError
 	}
 

@@ -1,6 +1,6 @@
 module runesub
 
-go 1.25
+go 1.27
 
 require github.com/xuri/excelize/v2 v2.10.0
 

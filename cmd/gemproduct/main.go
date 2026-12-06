@@ -73,13 +73,13 @@ func CalculateGemProductForText(input string, outputToFile bool, outputFileName 
 			}
 		}(file)
 		writer := bufio.NewWriter(file)
-		_, fileError := fmt.Fprintf(writer, "Total Gem Product: %d\n", totalGemProduct)
+		_, fileError := fmt.Fprintf(writer, "Total Gem Product: %s\n", totalGemProduct.String())
 		if fileError != nil {
 			fmt.Printf("Error: %v\n", fileError)
 		}
 
 		for word, gemProduct := range wordGemProducts {
-			_, fileError = fmt.Fprintf(writer, "Word: %s, Gem Product: %d\n", word, gemProduct)
+			_, fileError = fmt.Fprintf(writer, "Word: %s, Gem Product: %s\n", word, gemProduct.String())
 			if fileError != nil {
 				fmt.Printf("Error: %v\n", fileError)
 			}
@@ -89,9 +89,9 @@ func CalculateGemProductForText(input string, outputToFile bool, outputFileName 
 			fmt.Printf("Error: %v\n", flushError)
 		}
 	} else {
-		fmt.Printf("Total Gem Product: %d\n", totalGemProduct)
+		fmt.Printf("Total Gem Product: %s\n", totalGemProduct.String())
 		for word, gemProduct := range wordGemProducts {
-			fmt.Printf("Word: %s, Gem Product: %d\n", word, gemProduct)
+			fmt.Printf("Word: %s, Gem Product: %s\n", word, gemProduct.String())
 		}
 	}
 

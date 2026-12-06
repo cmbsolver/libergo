@@ -325,7 +325,7 @@ func intToExcelColumn(n int) string {
 	column := ""
 	for n > 0 {
 		n-- // Adjust for 1-based indexing
-		column = string('A'+(n%26)) + column
+		column = string(rune('A'+(n%26))) + column
 		n /= 26
 	}
 	return column

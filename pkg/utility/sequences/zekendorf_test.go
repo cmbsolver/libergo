@@ -31,7 +31,7 @@ func TestGetFibonacciSequence(t *testing.T) {
 	}
 
 	for _, test := range tests {
-		result, err := GetFibonacciSequence(test.maxNumber)
+		result, err := GetFibonacciSequence(test.maxNumber, false)
 		if err != nil {
 			t.Fatalf("unexpected error: %v", err)
 		}

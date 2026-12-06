@@ -84,7 +84,7 @@ func YieldPrimesAsc(maxNumber *big.Int) <-chan *big.Int {
 	cfg, err := config.LoadConfig()
 	workerCount := 4 // Default worker count
 	if err != nil {
-		fmt.Printf("Error loading config: %v\nUsing default worker count: %d\n", err)
+		fmt.Printf("Error loading config: %v\nUsing default worker count: %d\n", err, workerCount)
 	} else {
 		workerCount = cfg.NumWorkers / 2
 	}

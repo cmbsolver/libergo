@@ -82,11 +82,12 @@ func writeBytesCSV(filename string, data string, outputPath string) {
 	// Open output in append mode (create if missing)
 	out, openError := os.OpenFile(outputPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o644)
 	if openError != nil {
-		fmt.Printf("open output: %w", openError)
+		fmt.Printf("open output: %v\n", openError)
+		return
 	}
 	defer func() {
-		if closeError := out.Close(); closeError == nil && closeError != nil {
-			fmt.Printf("close output: %w", closeError)
+		if closeError := out.Close(); closeError != nil {
+			fmt.Printf("close output: %v\n", closeError)
 		}
 	}()
 
@@ -101,6 +102,6 @@ func writeBytesCSV(filename string, data string, outputPath string) {
 	// Write: filename,data\n as a CSV-like line
 	dataToWrite := fmt.Sprintf("%s", data)
 	if _, writeError := w.WriteString(dataToWrite); writeError != nil {
-		fmt.Printf("write filename: %w", writeError)
+		fmt.Printf("write filename: %v\n", writeError)
 	}
 }
